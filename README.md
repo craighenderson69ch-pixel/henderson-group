@@ -87,7 +87,7 @@ The public site does not publish client results, percentage unit-economics, or n
 | `js/form.js` | Consultation wizard + email |
 | `js/animations.js` | Reveal, nav, map |
 | `js/countries.js` | Region combobox |
-| `assets/` | Compressed photography |
+| `assets/` | Compressed photography, CH mark, SaveBetter logo and mark |
 
 ## Visual system (Hybrid D)
 
@@ -100,7 +100,7 @@ Hero and major bands use the Grok private-bank moodboard (second pack). Mapping 
 - `#consult` — cliff villa
 - Trust strip — small watch/emerald precision motif (not a jewellery pitch)
 
-Screens are decorative only. Heavy dark overlays keep type at AA+. The opening hero is a still. Respects `prefers-reduced-motion`. Cache-bust query: `?v=ch-grok3`.
+Screens are decorative only. Heavy dark overlays keep type at AA+. The opening hero is a still. Respects `prefers-reduced-motion`. Cache-bust query: `?v=ch-brands`.
 
 Public URLs:
 
