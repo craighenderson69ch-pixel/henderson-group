@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" aria-hidden="true">
+  <rect width="800" height="450" fill="#07080b"/>
+  <line x1="72" y1="378" x2="728" y2="378" stroke="#c4a46a" stroke-opacity="0.22" stroke-width="1"/>
+  <g stroke="#e8e2d6" stroke-linejoin="miter" stroke-linecap="square" stroke-miterlimit="2">
+    <!-- Three-box saloon: hood, cabin, boot. Nose to the left. -->
+    <path d="M70 328
+      L70 302
+      L148 302
+      L214 216
+      L486 216
+      L534 286
+      L730 286
+      L730 328
+      L656 328
+      A46 46 0 0 0 564 328
+      L256 328
+      A46 46 0 0 0 164 328
+      Z" fill="#dce2eb" fill-opacity="0.04" stroke-width="1.7"/>
+    <path d="M226 226 L226 286 L478 286 L518 286 L478 226 Z" fill="#07080b" fill-opacity="0.5" stroke-width="1.15"/>
+    <path d="M360 226 L360 286" stroke-width="1" stroke-opacity="0.55"/>
+    <path d="M148 302 L214 226" stroke-width="1.15" stroke-opacity="0.7"/>
+    <rect x="84" y="308" width="28" height="8" stroke-width="1.1"/>
+    <circle cx="210" cy="328" r="38" fill="#07080b" stroke-width="1.7"/>
+    <circle cx="210" cy="328" r="23" stroke-width="1.1" stroke-opacity="0.65"/>
+    <circle cx="210" cy="328" r="3.5" fill="#c4a46a" stroke="none"/>
+    <circle cx="610" cy="328" r="38" fill="#07080b" stroke-width="1.7"/>
+    <circle cx="610" cy="328" r="23" stroke-width="1.1" stroke-opacity="0.65"/>
+    <circle cx="610" cy="328" r="3.5" fill="#c4a46a" stroke="none"/>
+  </g>
+</svg>
