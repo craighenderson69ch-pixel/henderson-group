@@ -95,10 +95,49 @@
   function factRows(item) {
     const rows = [];
     if (item.registration) rows.push(["Registration", item.registration]);
+    if (item.odometer) rows.push(["Odometer", item.odometer]);
+    const specFacts = item.specs && item.specs.facts;
+    if (Array.isArray(specFacts)) {
+      specFacts.forEach(function (row) {
+        if (row && row[0] && row[1]) rows.push([row[0], row[1]]);
+      });
+    }
     (item.notes || []).forEach(function (note) {
       if (note) rows.push(["", note]);
     });
     return rows;
+  }
+
+  function listHtml(items) {
+    if (!items || !items.length) return "";
+    return "<ul>" + items.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  function equipmentHtml(item) {
+    const spec = item.specs;
+    if (!spec) return "";
+    let inner = "";
+    if (spec.specification && spec.specification.length) {
+      inner += '<div class="stock-equip-block"><h3>Specification</h3><dl>' +
+        spec.specification.map(function (row) {
+          return "<div><dt>" + escapeHtml(row[0]) + "</dt><dd>" + escapeHtml(row[1]) + "</dd></div>";
+        }).join("") + "</dl></div>";
+    }
+    if (spec.options && spec.options.length) {
+      inner += '<div class="stock-equip-block"><h3>Factory options</h3>' + listHtml(spec.options) + "</div>";
+    }
+    (spec.packages || []).forEach(function (pkg) {
+      if (!pkg || !pkg.name) return;
+      inner += '<div class="stock-equip-block"><h3>' + escapeHtml(pkg.name) + "</h3>" + listHtml(pkg.items) + "</div>";
+    });
+    (spec.equipment || []).forEach(function (group) {
+      if (!group || !group.heading) return;
+      inner += '<div class="stock-equip-block"><h3>' + escapeHtml(group.heading) + "</h3>" + listHtml(group.items) + "</div>";
+    });
+    if (!inner) return "";
+    return '<details class="stock-equip"><summary>Full equipment</summary><div class="stock-equip-body">' + inner + "</div></details>";
   }
 
   function cardHtml(item) {
@@ -111,6 +150,9 @@
     }).join("");
 
     const kicker = photoList(item).length ? "" : '<p class="stock-photo-kicker">Photograph to follow</p>';
+    const blurb = item.blurb
+      ? '<p class="stock-blurb">' + escapeHtml(item.blurb) + "</p>"
+      : "";
     return (
       '<article class="stock-card reveal" id="stock-' + escapeHtml(item.id) + '" data-stock-id="' + escapeHtml(item.id) + '">' +
         mediaFor(item) +
@@ -118,7 +160,9 @@
           kicker +
           '<h2 class="serif">' + escapeHtml(name) + "</h2>" +
           '<div class="stock-facts">' + facts + "</div>" +
+          blurb +
           '<div class="stock-price">' + escapeHtml(priceLabel(item)) + "</div>" +
+          equipmentHtml(item) +
           '<a class="btn stock-enquire-btn" href="#enquire" data-vehicle-id="' + escapeHtml(item.id) + '">Enquire</a>' +
         "</div>" +
       "</article>"
