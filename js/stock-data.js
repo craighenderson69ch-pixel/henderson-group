@@ -17,10 +17,23 @@ window.CH_STOCK = [
     photo: "",
     photos: [
       {
+        src: "assets/stock/m550i-front.jpg",
+        webp: "assets/stock/m550i-front.webp",
+        alt: "2023 BMW M550i, front three-quarter under a carport, registration NSW EZF86E",
+        label: "Front three-quarter"
+      },
+      {
         src: "assets/stock/m550i-rear.jpg",
         webp: "assets/stock/m550i-rear.webp",
         alt: "2023 BMW M550i, rear three-quarter, registration NSW EZF86E",
         label: "Rear three-quarter"
+      },
+      {
+        src: "assets/stock/m550i-selfie.jpg",
+        webp: "assets/stock/m550i-selfie.webp",
+        alt: "Craig Henderson beside the 2023 BMW M550i rear M550i badge",
+        label: "Rear badge",
+        fit: "contain"
       }
     ],
     silhouette: "saloon"
