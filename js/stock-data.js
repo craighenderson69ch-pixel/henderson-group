@@ -47,6 +47,12 @@ window.CH_STOCK = [
         label: "Dealer yard"
       },
       {
+        src: "assets/stock/m550i-treasury.jpg",
+        webp: "assets/stock/m550i-treasury.webp",
+        alt: "BMW M550i LCI at night outside the Treasury heritage hotel, registration NSW EZF86E",
+        label: "Treasury"
+      },
+      {
         src: "assets/stock/m550i-selfie.jpg",
         webp: "assets/stock/m550i-selfie.webp",
         alt: "Craig Henderson beside the 2023 BMW M550i rear M550i badge",
@@ -210,5 +216,24 @@ window.CH_STOCK = [
         }
       ]
     }
+  }
+];
+
+window.CH_SOLD = [
+  {
+    id: "sold-landcruiser-200",
+    name: "Toyota LandCruiser 200 Series",
+    make: "Toyota",
+    model: "LandCruiser 200 Series",
+    notes: ["Silver", "Bull bar", "Roof rack"],
+    sold: true,
+    photos: [
+      {
+        src: "assets/stock/sold-landcruiser.jpg",
+        webp: "assets/stock/sold-landcruiser.webp",
+        alt: "Craig Henderson kneeling beside a silver Toyota LandCruiser 200 Series with a bull bar and roof rack",
+        label: "LandCruiser 200 Series"
+      }
+    ]
   }
 ];
