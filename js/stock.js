@@ -36,14 +36,56 @@
     return price || "Price on application";
   }
 
+  function photoList(item) {
+    if (Array.isArray(item.photos) && item.photos.length) {
+      return item.photos.map(function (p) {
+        if (typeof p === "string") return { src: p, webp: "", alt: "" };
+        return {
+          src: p.src || "",
+          webp: p.webp || "",
+          alt: p.alt || "",
+          label: p.label || ""
+        };
+      }).filter(function (p) { return p.src; });
+    }
+    if ((item.photo || "").trim()) {
+      return [{ src: item.photo.trim(), webp: "", alt: "" }];
+    }
+    return [];
+  }
+
+  function pictureHtml(photo, fallbackAlt, imgClass, eager) {
+    const alt = photo.alt || fallbackAlt || "";
+    const cls = imgClass ? ' class="' + imgClass + '"' : "";
+    const loading = eager ? "eager" : "lazy";
+    const img = '<img' + cls + ' src="' + escapeHtml(photo.src) + '" alt="' + escapeHtml(alt) + '" width="1600" height="900" loading="' + loading + '" decoding="async">';
+    if (photo.webp) {
+      return '<picture><source srcset="' + escapeHtml(photo.webp) + '" type="image/webp">' + img + "</picture>";
+    }
+    return img;
+  }
+
   function mediaFor(item) {
     const name = vehicleName(item);
-    const photo = (item.photo || "").trim();
-    if (photo) {
-      return '<img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(name) + '" width="1200" height="675">';
+    const photos = photoList(item);
+    if (!photos.length) {
+      const src = PLACEHOLDERS[item.silhouette] || PLACEHOLDERS.saloon;
+      return '<div class="stock-media"><img class="stock-placeholder-art" src="' + escapeHtml(src) + '" alt="" width="800" height="450"></div>';
     }
-    const src = PLACEHOLDERS[item.silhouette] || PLACEHOLDERS.saloon;
-    return '<img class="stock-placeholder-art" src="' + escapeHtml(src) + '" alt="" width="800" height="450">';
+    const main = photos[0];
+    let html = '<div class="stock-gallery"><div class="stock-media">' + pictureHtml(main, name) + "</div>";
+    if (photos.length > 1) {
+      html += '<div class="stock-thumbs" role="list">';
+      photos.forEach(function (p, i) {
+        const label = p.label || (i === 0 ? "Side profile" : "Photograph " + (i + 1));
+        html += '<button type="button" class="stock-thumb" aria-pressed="' + (i === 0 ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '" data-src="' + escapeHtml(p.src) + '" data-webp="' + escapeHtml(p.webp || "") + '" data-alt="' + escapeHtml(p.alt || name) + '">' +
+          pictureHtml(p, p.alt || name, "", true) +
+          "</button>";
+      });
+      html += "</div>";
+    }
+    html += "</div>";
+    return html;
   }
 
   function factRows(item) {
@@ -64,11 +106,10 @@
       return '<div class="stock-fact stock-fact-note"><span class="v">' + escapeHtml(row[1]) + "</span></div>";
     }).join("");
 
-    const photo = (item.photo || "").trim();
-    const kicker = photo ? "" : '<p class="stock-photo-kicker">Photograph to follow</p>';
+    const kicker = photoList(item).length ? "" : '<p class="stock-photo-kicker">Photograph to follow</p>';
     return (
       '<article class="stock-card reveal" id="stock-' + escapeHtml(item.id) + '" data-stock-id="' + escapeHtml(item.id) + '">' +
-        '<div class="stock-media">' + mediaFor(item) + "</div>" +
+        mediaFor(item) +
         '<div class="stock-body">' +
           kicker +
           '<h2 class="serif">' + escapeHtml(name) + "</h2>" +
@@ -115,6 +156,35 @@
       return;
     }
     grid.innerHTML = list.map(cardHtml).join("");
+    setupGalleries();
+  }
+
+  function setupGalleries() {
+    $$(".stock-thumbs").forEach(function (thumbs) {
+      const media = thumbs.previousElementSibling;
+      if (!media || !media.classList.contains("stock-media")) return;
+      $$(".stock-thumb", thumbs).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          $$(".stock-thumb", thumbs).forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.setAttribute("aria-pressed", "true");
+          const src = btn.getAttribute("data-src");
+          const webp = btn.getAttribute("data-webp") || "";
+          const alt = btn.getAttribute("data-alt") || "";
+          const source = media.querySelector("source");
+          const img = media.querySelector("img");
+          if (source) {
+            if (webp) source.setAttribute("srcset", webp);
+            else source.removeAttribute("srcset");
+          }
+          if (img) {
+            img.setAttribute("src", src);
+            img.setAttribute("alt", alt);
+          }
+        });
+      });
+    });
   }
 
   function showErrors(errs) {

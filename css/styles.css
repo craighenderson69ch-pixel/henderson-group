@@ -3652,6 +3652,12 @@ textarea.input {
   border-color: var(--brass-soft);
   box-shadow: var(--glass-shadow), inset 0 0 0 1px rgba(196, 164, 106, 0.28);
 }
+.stock-gallery {
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-000);
+  border-bottom: 1px solid var(--hair);
+}
 .stock-media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -3659,10 +3665,50 @@ textarea.input {
   overflow: hidden;
   border-bottom: 1px solid var(--hair);
 }
+.stock-gallery .stock-media {
+  border-bottom: none;
+}
 .stock-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 58%;
+}
+.stock-media picture,
+.stock-thumb picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stock-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px 10px 12px;
+}
+.stock-thumb {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hair);
+  background: var(--ink-050);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+.stock-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.stock-thumb:hover,
+.stock-thumb:focus-visible {
+  border-color: var(--plat-200);
+}
+.stock-thumb[aria-pressed="true"] {
+  border-color: var(--brass);
+  box-shadow: inset 0 0 0 1px rgba(196, 164, 106, 0.45);
 }
 .stock-media .stock-placeholder-art {
   object-fit: contain;
