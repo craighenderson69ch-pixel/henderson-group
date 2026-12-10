@@ -3702,6 +3702,11 @@ textarea.input {
   object-fit: cover;
   display: block;
 }
+.stock-media img.stock-fit-contain,
+.stock-thumb img.stock-fit-contain {
+  object-fit: contain;
+  object-position: center;
+}
 .stock-thumb:hover,
 .stock-thumb:focus-visible {
   border-color: var(--plat-200);

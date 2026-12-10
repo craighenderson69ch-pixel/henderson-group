@@ -44,7 +44,8 @@
           src: p.src || "",
           webp: p.webp || "",
           alt: p.alt || "",
-          label: p.label || ""
+          label: p.label || "",
+          fit: p.fit || ""
         };
       }).filter(function (p) { return p.src; });
     }
@@ -56,7 +57,10 @@
 
   function pictureHtml(photo, fallbackAlt, imgClass, eager) {
     const alt = photo.alt || fallbackAlt || "";
-    const cls = imgClass ? ' class="' + imgClass + '"' : "";
+    const classes = [];
+    if (imgClass) classes.push(imgClass);
+    if (photo.fit === "contain") classes.push("stock-fit-contain");
+    const cls = classes.length ? ' class="' + classes.join(" ") + '"' : "";
     const loading = eager ? "eager" : "lazy";
     const img = '<img' + cls + ' src="' + escapeHtml(photo.src) + '" alt="' + escapeHtml(alt) + '" width="1600" height="900" loading="' + loading + '" decoding="async">';
     if (photo.webp) {
@@ -78,7 +82,7 @@
       html += '<div class="stock-thumbs" role="list">';
       photos.forEach(function (p, i) {
         const label = p.label || (i === 0 ? "Side profile" : "Photograph " + (i + 1));
-        html += '<button type="button" class="stock-thumb" aria-pressed="' + (i === 0 ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '" data-src="' + escapeHtml(p.src) + '" data-webp="' + escapeHtml(p.webp || "") + '" data-alt="' + escapeHtml(p.alt || name) + '">' +
+        html += '<button type="button" class="stock-thumb" aria-pressed="' + (i === 0 ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '" data-src="' + escapeHtml(p.src) + '" data-webp="' + escapeHtml(p.webp || "") + '" data-alt="' + escapeHtml(p.alt || name) + '" data-fit="' + escapeHtml(p.fit || "cover") + '">' +
           pictureHtml(p, p.alt || name, "", true) +
           "</button>";
       });
@@ -172,6 +176,7 @@
           const src = btn.getAttribute("data-src");
           const webp = btn.getAttribute("data-webp") || "";
           const alt = btn.getAttribute("data-alt") || "";
+          const fit = btn.getAttribute("data-fit") || "cover";
           const source = media.querySelector("source");
           const img = media.querySelector("img");
           if (source) {
@@ -181,6 +186,7 @@
           if (img) {
             img.setAttribute("src", src);
             img.setAttribute("alt", alt);
+            img.classList.toggle("stock-fit-contain", fit === "contain");
           }
         });
       });
