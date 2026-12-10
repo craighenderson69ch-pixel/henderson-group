@@ -53,6 +53,12 @@ window.CH_STOCK = [
         label: "Treasury"
       },
       {
+        src: "assets/stock/m550i-bathurst.jpg",
+        webp: "assets/stock/m550i-bathurst.webp",
+        alt: "BMW M550i LCI side-on outside a Bathurst dealership, registration NSW EZF86E",
+        label: "Bathurst"
+      },
+      {
         src: "assets/stock/m550i-selfie.jpg",
         webp: "assets/stock/m550i-selfie.webp",
         alt: "Craig Henderson beside the 2023 BMW M550i rear M550i badge",
