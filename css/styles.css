@@ -3747,6 +3747,7 @@ textarea.input {
 .stock-fact {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 16px;
   font-size: 14px;
   padding-bottom: 8px;
@@ -3762,6 +3763,8 @@ textarea.input {
 .stock-fact .v {
   color: var(--paper);
   text-align: right;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .stock-fact-note {
   justify-content: flex-start;
@@ -3770,11 +3773,87 @@ textarea.input {
   text-align: left;
   color: var(--plat-100);
 }
+.stock-blurb {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--plat-100);
+}
 .stock-price {
   margin-top: 8px;
   font-family: var(--serif);
   font-size: 22px;
   color: var(--brass-soft);
+}
+.stock-equip {
+  margin-top: 10px;
+  border-top: 1px solid var(--hair);
+  padding-top: 10px;
+}
+.stock-equip > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plat-100);
+}
+.stock-equip > summary::-webkit-details-marker { display: none; }
+.stock-equip > summary::after {
+  content: "+";
+  margin-left: 10px;
+  color: var(--plat-300);
+  font-weight: 400;
+}
+.stock-equip[open] > summary::after { content: "−"; }
+.stock-equip-body {
+  padding: 12px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stock-equip-block h3 {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plat-400);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.stock-equip-block ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.stock-equip-block li,
+.stock-equip-block dd {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--paper);
+}
+.stock-equip-block dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stock-equip-block dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.stock-equip-block dt {
+  color: var(--plat-400);
+  font-size: 12px;
+  flex: 0 1 42%;
+}
+.stock-equip-block dd {
+  text-align: right;
+  flex: 1;
 }
 .stock-enquire-btn {
   align-self: flex-start;
@@ -3851,6 +3930,13 @@ textarea.input {
   }
   .stock-body {
     padding: 20px 16px 22px;
+  }
+  .stock-equip-block dl > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stock-equip-block dd {
+    text-align: left;
   }
   .stock-enquire .form-actions {
     flex-direction: column;
