@@ -3682,7 +3682,7 @@ textarea.input {
 }
 .stock-thumbs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
   gap: 8px;
   padding: 10px 10px 12px;
 }
