@@ -77,7 +77,8 @@
       return '<div class="stock-media"><img class="stock-placeholder-art" src="' + escapeHtml(src) + '" alt="" width="800" height="450"></div>';
     }
     const main = photos[0];
-    let html = '<div class="stock-gallery"><div class="stock-media">' + pictureHtml(main, name) + "</div>";
+    const badge = item.sold ? '<span class="stock-sold-badge">SOLD</span>' : "";
+    let html = '<div class="stock-gallery"><div class="stock-media">' + badge + pictureHtml(main, name, "", !!item.sold) + "</div>";
     if (photos.length > 1) {
       html += '<div class="stock-thumbs" role="list">';
       photos.forEach(function (p, i) {
@@ -196,6 +197,25 @@
     return true;
   }
 
+  function soldCardHtml(item) {
+    const name = vehicleName(item);
+    const facts = factRows(item).map(function (row) {
+      if (row[0]) {
+        return '<div class="stock-fact"><span class="k">' + escapeHtml(row[0]) + '</span><span class="v">' + escapeHtml(row[1]) + "</span></div>";
+      }
+      return '<div class="stock-fact stock-fact-note"><span class="v">' + escapeHtml(row[1]) + "</span></div>";
+    }).join("");
+    return (
+      '<article class="stock-card stock-card-sold reveal" id="stock-' + escapeHtml(item.id) + '">' +
+        mediaFor(item) +
+        '<div class="stock-body">' +
+          '<h2 class="serif">' + escapeHtml(name) + "</h2>" +
+          (facts ? '<div class="stock-facts">' + facts + "</div>" : "") +
+        "</div>" +
+      "</article>"
+    );
+  }
+
   function renderCards() {
     if (!grid) return;
     const list = window.CH_STOCK || [];
@@ -204,6 +224,18 @@
       return;
     }
     grid.innerHTML = list.map(cardHtml).join("");
+    setupGalleries();
+  }
+
+  function renderSold() {
+    const soldGrid = document.getElementById("sold-grid");
+    if (!soldGrid) return;
+    const list = window.CH_SOLD || [];
+    if (!list.length) {
+      soldGrid.innerHTML = "";
+      return;
+    }
+    soldGrid.innerHTML = list.map(soldCardHtml).join("");
     setupGalleries();
   }
 
@@ -383,6 +415,7 @@
 
   function init() {
     renderCards();
+    renderSold();
     initFromQuery();
 
     $$(".stock-enquire-btn").forEach(function (btn) {
