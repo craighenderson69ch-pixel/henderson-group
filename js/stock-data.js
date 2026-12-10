@@ -15,7 +15,7 @@ window.CH_STOCK = [
     registration: "NSW EZF86E",
     odometer: "69,876 km",
     notes: ["Approx. 600 hp"],
-    blurb: "One of the last M550i built. Most M550i on the market are the Pure spec, whereas this is a fully optioned LCI in stunning Tanzanite Blue.",
+    blurb: "One of the last M550i built. Most M550i on the market are the Pure spec, whereas this is a fully optioned LCI in stunning Tanzanite Blue. Never parked in a shopping centre; always VIP parking. No dents.",
     price: "$109,990",
     specs: {
       facts: [
@@ -39,6 +39,12 @@ window.CH_STOCK = [
         webp: "assets/stock/m550i-rear.webp",
         alt: "2023 BMW M550i, rear three-quarter, registration NSW EZF86E",
         label: "Rear three-quarter"
+      },
+      {
+        src: "assets/stock/m550i-yard.jpg",
+        webp: "assets/stock/m550i-yard.webp",
+        alt: "BMW M550i LCI, front three-quarter on a dealer yard, registration NSW EZF86E",
+        label: "Dealer yard"
       },
       {
         src: "assets/stock/m550i-selfie.jpg",
