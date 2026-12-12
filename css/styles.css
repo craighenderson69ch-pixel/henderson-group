@@ -3944,6 +3944,11 @@ textarea.input {
   }
 }
 
+@media (max-width: 1280px) and (min-width: 1101px) {
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 12px; }
+}
+
 @media (max-width: 720px) {
   .stock-hero {
     padding-top: 96px;
@@ -3969,5 +3974,70 @@ textarea.input {
   }
   .nav-links {
     gap: 16px;
+  }
+}
+
+/* =============== ADVERTISING TRANCHES + AI =============== */
+.page-ads {
+  background: var(--ink-050);
+}
+.page-ads .nav {
+  background: rgba(7, 8, 11, 0.9);
+  border-bottom-color: rgba(196, 164, 106, 0.32);
+}
+.ads-hero {
+  padding-top: clamp(132px, 18vh, 176px);
+  padding-bottom: clamp(40px, 6vh, 64px);
+}
+.ads-hero h1 {
+  color: var(--paper);
+  margin: 12px 0 20px;
+  max-width: 18ch;
+}
+.ads-lede {
+  max-width: 62ch;
+  color: var(--paper-dim);
+  font-size: 17px;
+  line-height: 1.75;
+}
+.ads-diagram {
+  margin-top: clamp(36px, 5vh, 56px);
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: var(--glass-shadow);
+}
+.ads-diagram img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ads-use-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.ads-cta {
+  padding-top: clamp(40px, 6vh, 72px);
+}
+.ads-teaser {
+  background: var(--ink-050);
+  border-top: 1px solid var(--hair-strong);
+}
+.ads-teaser .section-head h2 {
+  max-width: 18ch;
+}
+
+@media (max-width: 720px) {
+  .ads-hero {
+    padding-top: 96px;
+  }
+  .ads-use-grid {
+    grid-template-columns: 1fr;
+  }
+  .ads-diagram {
+    display: none;
   }
 }
