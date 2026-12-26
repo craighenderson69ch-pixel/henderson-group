@@ -22,6 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Restore hosted PDF files
+        run: |
+          if [ -d .hosted-pdf ]; then
+            for f in .hosted-pdf/*.pdf.b64; do
+              [ -e "$f" ] || continue
+              out="$(basename "$f" .b64)"
+              base64 -d "$f" > "$out"
+            done
+            rm -rf .hosted-pdf
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
