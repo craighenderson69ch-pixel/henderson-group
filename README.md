@@ -74,6 +74,7 @@ The public site does not publish client results, percentage unit-economics, or n
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Live homepage (Quieter English), including the licensed motor dealer section |
+| `advertising.html` | Advertising tranches and AI (paid ads in set tranches; AI as a working tool to help move products) |
 | `stock.html` | Stock available (Queensland motor dealer licence 4871854) |
 | `js/stock-data.js` | Vehicle list — add photos or prices here |
 | `variants/index.html` | Gallery so Craig can click between versions |
@@ -107,6 +108,7 @@ Screens are decorative only. Heavy dark overlays keep type at AA+. The opening h
 Public URLs:
 
 - https://hendersongroup.com.au/
+- https://hendersongroup.com.au/advertising.html
 - https://hendersongroup.com.au/stock.html
 - https://hendersongroup.com.au/privacy.html
 - https://hendersongroup.com.au/terms.html

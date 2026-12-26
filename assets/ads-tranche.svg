@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 220" width="1280" height="220" role="img" aria-labelledby="ads-tranche-title ads-tranche-desc">
+  <title id="ads-tranche-title">Advertising tranches</title>
+  <desc id="ads-tranche-desc">Four sequential advertising tranches. Each tranche is planned, run, and reported before the next is released.</desc>
+  <defs>
+    <style>
+      .plate { fill: rgba(18, 22, 28, 0.92); stroke: #c4a46a; stroke-width: 1.25; }
+      .plate-live { fill: rgba(31, 61, 50, 0.42); }
+      .num { fill: #c4a46a; font-family: Georgia, 'Times New Roman', Times, serif; font-style: italic; font-size: 28px; }
+      .label { fill: #ffffff; font-family: Georgia, 'Times New Roman', Times, serif; font-style: italic; font-size: 26px; }
+      .sub { fill: #e8e2d6; font-family: Georgia, 'Times New Roman', Times, serif; font-size: 15px; }
+      .rule { stroke: #c4a46a; stroke-width: 1; stroke-opacity: 0.7; }
+      .dot { fill: #c4a46a; }
+    </style>
+  </defs>
+  <line class="rule" x1="170" y1="78" x2="1110" y2="78"/>
+  <circle class="dot" cx="170" cy="78" r="3.5"/>
+  <circle class="dot" cx="483" cy="78" r="3.5"/>
+  <circle class="dot" cx="797" cy="78" r="3.5"/>
+  <circle class="dot" cx="1110" cy="78" r="3.5"/>
+
+  <rect class="plate" x="40" y="28" width="260" height="164" rx="2"/>
+  <text class="num" x="170" y="78" text-anchor="middle">01</text>
+  <text class="label" x="170" y="122" text-anchor="middle">Agree</text>
+  <text class="sub" x="170" y="150" text-anchor="middle">Set the tranche</text>
+
+  <rect class="plate" x="353" y="28" width="260" height="164" rx="2"/>
+  <text class="num" x="483" y="78" text-anchor="middle">02</text>
+  <text class="label" x="483" y="122" text-anchor="middle">Launch</text>
+  <text class="sub" x="483" y="150" text-anchor="middle">Build and run</text>
+
+  <rect class="plate plate-live" x="667" y="28" width="260" height="164" rx="2"/>
+  <text class="num" x="797" y="78" text-anchor="middle">03</text>
+  <text class="label" x="797" y="122" text-anchor="middle">Optimise</text>
+  <text class="sub" x="797" y="150" text-anchor="middle">Inside this tranche</text>
+
+  <rect class="plate" x="980" y="28" width="260" height="164" rx="2"/>
+  <text class="num" x="1110" y="78" text-anchor="middle">04</text>
+  <text class="label" x="1110" y="122" text-anchor="middle">Report</text>
+  <text class="sub" x="1110" y="150" text-anchor="middle">Then the next tranche</text>
+</svg>
