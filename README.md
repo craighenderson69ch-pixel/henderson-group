@@ -76,11 +76,6 @@ The public site does not publish client results, percentage unit-economics, or n
 | `index.html` | Live homepage (Quieter English), including the licensed motor dealer section |
 | `stock.html` | Stock available (Queensland motor dealer licence 4871854) |
 | `js/stock-data.js` | Vehicle list — add photos or prices here |
-| `variants/index.html` | Gallery so Craig can click between versions |
-| `variants/en-quiet.html` | Quieter English (same as homepage) |
-| `variants/en-bright.html` | Brighter English, stronger CTA |
-| `variants/en-simple.html` | Shortest English: hero, industries, consult |
-| `variants/pt-br.html` | Full Brazilian Portuguese page for Leona |
 | `privacy.html` | Enquiry privacy |
 | `terms.html` | Site terms |
 | `404.html` | GitHub Pages not-found |
@@ -110,8 +105,6 @@ Public URLs:
 - https://hendersongroup.com.au/stock.html
 - https://hendersongroup.com.au/privacy.html
 - https://hendersongroup.com.au/terms.html
-- https://hendersongroup.com.au/variants/
-- https://hendersongroup.com.au/variants/pt-br.html
 
 ## Contact
 
