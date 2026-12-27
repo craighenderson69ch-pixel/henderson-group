@@ -1,6 +1,6 @@
 /* Stock available cards + vehicle enquiry.
    Renders window.CH_STOCK. Enquiries go to craig@hendersongroup.com.au via FormSubmit,
-   with a mailto fallback — the same relay as the consultation form.
+   with a mailto fallback, the same relay as the consultation form.
 */
 (function () {
   const DEST_EMAIL = "craig@hendersongroup.com.au";
@@ -95,7 +95,6 @@
 
   function factRows(item) {
     const rows = [];
-    if (item.registration) rows.push(["Registration", item.registration]);
     if (item.odometer) rows.push(["Odometer", item.odometer]);
     const specFacts = item.specs && item.specs.facts;
     if (Array.isArray(specFacts)) {
@@ -180,11 +179,7 @@
     if (!item || !vehicleInput) return false;
     const name = vehicleName(item);
     vehicleInput.value = name;
-    if (vehicleHint) {
-      vehicleHint.textContent = item.registration
-        ? "Registration " + item.registration
-        : "";
-    }
+    if (vehicleHint) vehicleHint.textContent = "";
     $$(".stock-card").forEach(function (card) {
       card.classList.toggle("is-selected", card.getAttribute("data-stock-id") === id);
     });
@@ -317,19 +312,18 @@
 
   function buildMailto(record, ref) {
     const lines = [
-      "Vehicle enquiry — " + ref,
+      "Vehicle enquiry: " + ref,
       "",
       "Vehicle: " + record.vehicle,
-      "Registration: " + (record.registration || "—"),
       "Name: " + record.fullName,
       "Email: " + record.email,
       "Phone: " + record.phone,
-      "Message: " + (record.message || "—"),
+      "Message: " + (record.message || "Not given"),
       "Confidentiality acknowledged: yes",
       "Submitted: " + record.submittedAt
     ];
     return "mailto:" + DEST_EMAIL
-      + "?subject=" + encodeURIComponent("Vehicle enquiry — " + record.vehicle)
+      + "?subject=" + encodeURIComponent("Vehicle enquiry: " + record.vehicle)
       + "&body=" + encodeURIComponent(lines.join("\n"));
   }
 
@@ -339,7 +333,6 @@
     const item = selected ? findVehicle(selected.getAttribute("data-stock-id")) : null;
     return {
       vehicle: vehicle,
-      registration: item ? (item.registration || "") : "",
       fullName: ($("[name='fullName']") || {}).value || "",
       email: (($("[name='email']") || {}).value || "").trim(),
       phone: (($("[name='phone']") || {}).value || "").trim(),
@@ -368,7 +361,7 @@
     setStatus("Sending your enquiry to " + DEST_EMAIL + "…");
 
     const payload = {
-      _subject: "Vehicle enquiry — " + record.vehicle,
+      _subject: "Vehicle enquiry: " + record.vehicle,
       _template: "table",
       _captcha: "false",
       _replyto: record.email,
@@ -376,7 +369,6 @@
       email: record.email,
       phone: record.phone,
       vehicle: record.vehicle,
-      registration: record.registration || "—",
       message: record.message || "I would like to enquire about this vehicle.",
       reference: ref
     };

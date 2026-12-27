@@ -95,7 +95,7 @@
 
   document.querySelectorAll(".reveal, [data-count], .tstep").forEach(el => io.observe(el));
 
-  /* Viewport check + late fallback — do not rely on the observer alone. */
+  /* Viewport check + late fallback: do not rely on the observer alone. */
   function flushVisibleCounters() {
     document.querySelectorAll("[data-count]").forEach(function (el) {
       const rect = el.getBoundingClientRect();

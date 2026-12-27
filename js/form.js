@@ -1,6 +1,7 @@
 /* Multi-step consultation form
-   Steps: 1) Sector  2) Volume + constraint (optional detail deferred)  3) Contact
-   Submits to craig@hendersongroup.com.au via FormSubmit, with mailto fallback.
+   Production (2 steps): 1) Sector + contact  2) Optional volume, constraint, detail
+   Variants keep 3 or 4 steps. Submits to craig@hendersongroup.com.au via FormSubmit,
+   with mailto fallback.
 */
 (function () {
   const STORAGE_KEY = "ch_form_progress";
@@ -15,7 +16,8 @@
     industry: "Escolha um segmento.",
     country: "Escolha o país ou a região.",
     leadCapacity: "Escolha o volume mensal que a sua equipe consegue atender.",
-    buyerWho: "Diga com quem você quer falar — algumas palavras bastam.",
+    buyerWho: "Diga com quem você quer falar: algumas palavras bastam.",
+    moreDetail: "Incluir briefing opcional",
     buyerMarket: "Diga o mercado ou a região desses compradores.",
     qualification: "Marque o que torna uma consulta qualificada.",
     fullName: "Informe seu nome completo.",
@@ -46,15 +48,16 @@
       ["Canal preferido", "preferredChannel"],
       ["Melhor horário", "preferredTime"],
     ],
-    reviewEmpty: "—",
+    reviewEmpty: "Não informado",
   } : {
     industry: "Please select an industry.",
     country: "Please choose a country or region.",
     leadCapacity: "Select the monthly volume your team can handle.",
-    buyerWho: "Say who you want to speak to — a short line is enough.",
-    buyerMarket: "Say where those buyers are — city, region, or country.",
+    buyerWho: "Say who you want to speak to: a short line is enough.",
+    buyerMarket: "Say where those buyers are: city, region, or country.",
     qualification: "Select what makes an enquiry qualified.",
-    pipelinePain: "Choose where the pipeline hurts — or skip if you prefer.",
+    pipelinePain: "Choose where the pipeline hurts, or skip if you prefer.",
+    moreDetail: "Add optional brief",
     fullName: "Please enter your full name.",
     firmName: "Please enter your firm's name.",
     email: "Enter a valid business email address.",
@@ -83,7 +86,7 @@
       ["Preferred channel", "preferredChannel"],
       ["Preferred time", "preferredTime"],
     ],
-    reviewEmpty: "—",
+    reviewEmpty: "Not given",
   };
 
   const state = {
@@ -186,15 +189,25 @@
     return Object.keys(errs).length ? errs : null;
   }
 
-  const validators = {
-    1: function () { return state.data.industry ? null : { industry: I18N.industry }; },
-  };
-  if (state.total === 3) {
+  function requiredErrors() {
+    const errs = {};
+    if (!state.data.industry) errs.industry = I18N.industry;
+    Object.assign(errs, contactErrors() || {});
+    return Object.keys(errs).length ? errs : null;
+  }
+
+  const validators = {};
+  if (state.total === 2) {
+    validators[1] = requiredErrors;
+    validators[2] = function () { return null; };
+  } else if (state.total === 3) {
+    validators[1] = function () { return state.data.industry ? null : { industry: I18N.industry }; };
     validators[2] = function () {
       return state.data.leadCapacity ? null : { leadCapacity: I18N.leadCapacity };
     };
     validators[3] = contactErrors;
   } else {
+    validators[1] = function () { return state.data.industry ? null : { industry: I18N.industry }; };
     validators[2] = function () { return state.data.country ? null : { country: I18N.country }; };
     validators[3] = function () {
       return state.data.leadCapacity ? null : { leadCapacity: I18N.leadCapacity };
@@ -237,6 +250,11 @@
 
   function updateNextState() {
     const next = $(".btn-next");
+    const more = $(".btn-more");
+    if (more) {
+      more.hidden = state.total !== 2 || state.step !== 1 || state.sending;
+      more.disabled = state.sending || (state.step === 1 && !state.data.industry);
+    }
     if (!next) return;
     if (state.sending) {
       next.disabled = true;
@@ -251,12 +269,13 @@
     next.classList.toggle("is-ghost", ghost);
     if (ghost) {
       next.setAttribute("aria-disabled", "true");
-      next.setAttribute("aria-label", "Select an industry to continue");
+      next.setAttribute("aria-label", state.total === 2 ? "Select an industry to send the brief" : "Select an industry to continue");
     } else {
       next.removeAttribute("aria-disabled");
       next.removeAttribute("aria-label");
     }
-    next.textContent = (state.step === state.total) ? I18N.submit : I18N.continue;
+    next.textContent = (state.total === 2 || state.step === state.total) ? I18N.submit : I18N.continue;
+    if (more) more.textContent = I18N.moreDetail;
   }
 
   function showStep(n) {
@@ -275,11 +294,31 @@
 
   function next() {
     if (state.sending) return;
+    if (state.total === 2) {
+      const check = requiredErrors();
+      if (check) {
+        if (state.step !== 1) showStep(1);
+        showErrors(check);
+        return;
+      }
+      showErrors(null);
+      submit();
+      return;
+    }
     const check = validators[state.step] && validators[state.step]();
     if (check) { showErrors(check); return; }
     showErrors(null);
     if (state.step < state.total) showStep(state.step + 1);
     else submit();
+  }
+  function moreBrief() {
+    if (state.sending) return;
+    if (!state.data.industry) {
+      showErrors({ industry: I18N.industry });
+      return;
+    }
+    showErrors(null);
+    showStep(2);
   }
   function back() {
     showErrors(null);
@@ -418,7 +457,8 @@
   }
 
   function updateReview() {
-    const required = { industry: true, leadCapacity: true };
+    const required = { industry: true };
+    if (state.total !== 2) required.leadCapacity = true;
     const rows = I18N.review.map(function (row) {
       return [row[0], reviewValue(row[1]), row[1]];
     }).filter(function (row) {
@@ -431,23 +471,29 @@
     }).join("");
   }
 
+  function given(value) {
+    if (Array.isArray(value)) return value.length ? formatList(value) : I18N.reviewEmpty;
+    const t = (value || "").trim();
+    return t || I18N.reviewEmpty;
+  }
+
   function briefLines(record) {
     const quals = formatList(record.qualification);
     return [
-      "Desk capacity: " + record.leadCapacity,
-      "Constraint: " + (record.pipelinePain || "—"),
-      "Current CPL: " + (record.currentCpl || "—"),
-      "Buyer who: " + record.buyerWho,
-      "Buyer market: " + record.buyerMarket,
+      "Desk capacity: " + given(record.leadCapacity),
+      "Constraint: " + given(record.pipelinePain),
+      "Current CPL: " + given(record.currentCpl),
+      "Buyer who: " + given(record.buyerWho),
+      "Buyer market: " + given(record.buyerMarket),
       "Qualified when: " + quals,
-      "Qualification note: " + (record.qualificationNote || "—"),
-      "Hard rejects: " + (record.hardRejects || "—"),
+      "Qualification note: " + given(record.qualificationNote),
+      "Hard rejects: " + given(record.hardRejects),
     ];
   }
 
   function buildMailto(record, ref) {
     const lines = [
-      "Private consultation request — " + ref,
+      "Private consultation request: " + ref,
       "",
       "Name: " + record.fullName,
       "Firm: " + record.firmName,
@@ -456,13 +502,13 @@
       "Kind of business: " + record.industry,
       "Firm based in: " + record.country,
     ].concat(briefLines(record)).concat([
-      "Preferred channel: " + (record.preferredChannel || "—"),
-      "Preferred time: " + (record.preferredTime || "—"),
+      "Preferred channel: " + given(record.preferredChannel),
+      "Preferred time: " + given(record.preferredTime),
       "Confidentiality acknowledged: yes",
       "Submitted: " + record.submittedAt,
     ]);
     return "mailto:" + DEST_EMAIL
-      + "?subject=" + encodeURIComponent("Carmichael Henderson consultation — " + record.industry + " — " + record.firmName)
+      + "?subject=" + encodeURIComponent("Carmichael Henderson consultation: " + record.industry + ", " + record.firmName)
       + "&body=" + encodeURIComponent(lines.join("\n"));
   }
 
@@ -506,7 +552,7 @@
     setStatus(I18N.sendingStatus + DEST_EMAIL + "…");
 
     const payload = {
-      _subject: "Carmichael Henderson consultation — " + record.industry + " — " + record.firmName,
+      _subject: "Carmichael Henderson consultation: " + record.industry + ", " + record.firmName,
       _template: "table",
       _captcha: "false",
       _replyto: record.email,
@@ -517,15 +563,15 @@
       industry: record.industry,
       region: record.country,
       leadCapacity: record.leadCapacity,
-      pipelinePain: record.pipelinePain || "—",
-      currentCpl: record.currentCpl || "—",
-      buyerWho: record.buyerWho,
-      buyerMarket: record.buyerMarket,
+      pipelinePain: given(record.pipelinePain),
+      currentCpl: given(record.currentCpl),
+      buyerWho: given(record.buyerWho),
+      buyerMarket: given(record.buyerMarket),
       qualification: formatList(record.qualification),
-      qualificationNote: record.qualificationNote || "—",
-      hardRejects: record.hardRejects || "—",
-      preferredChannel: record.preferredChannel || "—",
-      preferredTime: record.preferredTime || "—",
+      qualificationNote: given(record.qualificationNote),
+      hardRejects: given(record.hardRejects),
+      preferredChannel: given(record.preferredChannel),
+      preferredTime: given(record.preferredTime),
       reference: ref,
       message: "Consultation enquiry from the Carmichael Henderson site.\n\n" + briefLines(record).join("\n"),
     };
@@ -562,6 +608,7 @@
 
     const nextBtn = $(".btn-next");
     const backBtn = $(".btn-back");
+    const moreBtn = $(".btn-more");
     if (nextBtn) nextBtn.addEventListener("click", function (e) {
       e.preventDefault();
       if (state.step === state.total) updateReview();
@@ -570,6 +617,10 @@
     if (backBtn) backBtn.addEventListener("click", function (e) {
       e.preventDefault();
       back();
+    });
+    if (moreBtn) moreBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      moreBrief();
     });
 
     document.addEventListener("keydown", function (e) {
