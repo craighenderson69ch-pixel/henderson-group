@@ -84,8 +84,8 @@ window.CH_STOCK = [
         label: "Side profile"
       },
       {
-        src: "assets/stock/x5-m60i-front.jpg",
-        webp: "assets/stock/x5-m60i-front.webp",
+        src: "assets/stock/x5-m60i-front.jpg?v=ch-plate28",
+        webp: "assets/stock/x5-m60i-front.webp?v=ch-plate28",
         alt: "Marina Bay Blue BMW X5 M60i, front three-quarter in a BMW showroom",
         label: "Front three-quarter"
       },
