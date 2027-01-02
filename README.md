@@ -64,7 +64,7 @@ There is no live calendar, Calendly placeholder, or discovery-call booking widge
 
 - No invented client results or dollar figures
 - No US$12k (or any) guarantee language
-- Leadership uses Craig Henderson’s actual portrait (not a generated or stock face)
+- Leadership uses Craig Henderson’s actual portrait and Chris Carmichael’s generated avatar
 - No public testimonials attributed to unnamed clients
 
 The public site does not publish client results, percentage unit-economics, or network-scale operator counts. Verified references are available on private request, under NDA.
