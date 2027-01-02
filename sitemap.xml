@@ -6,9 +6,24 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hendersongroup.com.au/stock.html</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://hendersongroup.com.au/services</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hendersongroup.com.au/how-a-campaign-works</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hendersongroup.com.au/about</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hendersongroup.com.au/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hendersongroup.com.au/privacy.html</loc>
