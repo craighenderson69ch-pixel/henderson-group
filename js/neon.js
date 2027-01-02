@@ -42,7 +42,7 @@
       form.querySelectorAll("fieldset").forEach(function (fs) {
         var checked = fs.querySelector("input:checked");
         var legend = fs.querySelector("legend");
-        var label = legend ? legend.textContent.replace(/^\d+/, "").trim() : "";
+        var label = fs.getAttribute("data-email-label") || (legend ? legend.textContent.replace(/^\d+/, "").trim() : "");
         lines.push(label + ": " + (checked ? checked.value : ""));
       });
       var emailInput = form.querySelector('input[name="email"]');
