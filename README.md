@@ -2,7 +2,7 @@
 
 Production static landing page for Carmichael Henderson (Carmichael Henderson Pty Ltd, ABN 54 702 126 627) — a done-for-you exclusive lead-generation firm. We win qualified customer enquiries for one client firm in one market. Your sales team closes. We are judged on cost per sale. Never pooled. Never resold.
 
-This repository is the public site. A plain-English definition up front (done-for-you exclusive lead generation; one client firm in one market; qualified enquiries to their sales team; judged on cost per sale; never pooled, never resold), six signature sectors plus Other, a four-step “How we work” strip, Craig and Leona Henderson with matching bios, a FAQ that opens with what the firm does, and a consultation form that starts with sector, volume, and the pipeline constraint. Client results and dollar figures are not invented. Verified references are available on private request.
+This repository is the public site. A plain-English definition up front (done-for-you exclusive lead generation; one client firm in one market; qualified enquiries to their sales team; judged on cost per sale; never pooled, never resold), six signature sectors plus Other, a four-step “How we work” strip, a FAQ that opens with what the firm does, and a consultation form that starts with sector, volume, and the pipeline constraint. Client results and dollar figures are not invented. Verified references are available on private request.
 
 ## Public URL
 
@@ -17,7 +17,7 @@ GitHub Pages still builds from `main`. The `github.io` origin redirects to the c
 1. Wait for **Actions → Deploy GitHub Pages** on `main` to finish.
 2. Open [https://hendersongroup.com.au/](https://hendersongroup.com.au/).
 3. Confirm the hero reads **Done-for-you exclusive lead generation** / **We win you the enquiries** / **One firm only**, the primary CTA is **Request a consultation** and jumps to `#consult`, the first section says what you buy (qualified enquiries to your sales team, one firm, never pooled), the trust strip shows **ABN 54 702 126 627**, the phone Menu button is fully visible, and the sticky consultation bar appears only near `#consult` (not over the form).
-4. Confirm FAQ opens with **What does Carmichael Henderson do?**, Leona Henderson’s bio matches Craig’s structure, and a signature sector still opens the consult form with that industry selected.
+4. Confirm FAQ opens with **What does Carmichael Henderson do?** and a signature sector still opens the consult form with that industry selected.
 5. View-source: `rel="canonical"` should be `https://hendersongroup.com.au/`.
 
 ## One-click go-live (GitHub Pages)
@@ -64,7 +64,7 @@ There is no live calendar, Calendly placeholder, or discovery-call booking widge
 
 - No invented client results or dollar figures
 - No US$12k (or any) guarantee language
-- Leadership uses Craig Henderson’s actual portrait and Leona Henderson’s Slack profile photo (not generated or stock faces)
+- Leadership uses Craig Henderson’s actual portrait (not a generated or stock face)
 - No public testimonials attributed to unnamed clients
 
 The public site does not publish client results, percentage unit-economics, or network-scale operator counts. Verified references are available on private request, under NDA.

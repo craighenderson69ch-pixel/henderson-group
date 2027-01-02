@@ -1472,12 +1472,10 @@ p { margin: 0; }
   object-position: center 18%;
   filter: grayscale(0.08) contrast(1.06) brightness(1.0) saturate(0.88);
 }
-.leader-photo-frame img.leader-photo-square,
-.leader-photo-frame img.leader-photo-leona {
+.leader-photo-frame img.leader-photo-square {
   object-position: center 16%;
   filter: grayscale(0.04) contrast(1.04) brightness(1.02) saturate(0.94);
 }
-.leader-photo-frame:has(.leader-photo-leona)::before,
 .leader-photo-frame:has(.leader-photo-square)::before {
   content: none;
 }
